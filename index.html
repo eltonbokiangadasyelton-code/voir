@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="D:\Mon appli\FONT-AWESOME\css\all.min.css">
+  <link rel="stylesheet" href="D:\Mon appli\FONT-AWESOME\css\fontawesome.min.css">
+  <link rel="stylesheet" href="App.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Note Comptabilité</title>
+</head>
+<body>
+<style>
+    /* 🎨 Variables globales */
+:root {
+  --bg: #0f172a;             /* ardoise très sombre (body bg) */
+  --panel: #0b1224;          /* panel sombre (page) */
+  --sidebar: #0a1020;        /* barre latérale */
+  --card: #0c162e;           /* cartes */
+  --muted: #8ea2c6;          /* texte secondaire */
+  --text: #aaaaaa;           /* texte principal */
+  --line: #1b2a4a;           /* séparateurs */
+  --primary: #275a97;        /* bleu type Indy */
+  --primary-2: #60a5fa;      /* bleu clair */
+  --green: #22c55e;
+  --red: #ef4444;
+  --yellow: #f59e0b;
+  --radius: 16px;
+  --shadow: 0 8px 28px rgba(0, 0, 0, .35),
+             inset 0 1px 0 rgba(255, 255, 255, .02);
+}
+
+/* 🎚 Scroll personnalisé */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--primary);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--primary-2);
+}
+
+/* 🔄 Reset & base */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;
+  background: radial-gradient(1200px 800px at 80% -20%, rgba(59,130,246,.18), transparent 60%),
+              radial-gradient(900px 600px at -20% 120%, rgba(99,102,241,.16), transparent 60%),
+              var(--bg);
+  color: white;
+  letter-spacing: .2px;
+}
+
+/* 📌 Layout principal */
+.app {
+  display: flex;
+}
+
+/* ✅ Aside fixé */
+aside {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 250px;
+  height: 100vh;
+  background-color: var(--sidebar);
+  border-right: 1px solid var(--line);
+  padding: 20px;
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+.appzone {
+  flex: 1;
+  margin-left: 250px;
+  position: relative;
+}
+
+/* 🎯 Logo */
+.logo {
+  margin-top: 3px;
+  border-bottom: 1px solid var(--line);
+}
+.logo img {
+  height: 60px;
+  width: 60px;
+}
+
+/* 📋 Liste du menu */
+.list {
+  margin-top: 40px;
+}
+.list p {
+  cursor: pointer;
+  padding: 10px;
+  display: flex;
+  gap: 10px;
+  border-radius: 10px;
+  font-size: 15px;
+}
+.list p:hover {
+  background-color: var(--line);
+}
+.list p i {
+  font-size: 15px;
+}
+
+/* 🔘 Boutons dans l’aside */
+.btnaside {
+  display: grid;
+  align-items: end;
+}
+.btnaside button {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  background: linear-gradient(180deg, rgba(59,130,246,.18), rgba(59,130,246,.06));
+  border: 1px solid rgba(99,102,241,.35);
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 10px;
+  color: white;
+}
+
+/* 📌 Header */
+header {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 68px;
+  background-color: var(--sidebar);
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding: 0 20px;
+  z-index: 900;
+}
+
+/* 🔍 Barre de recherche */
+.reccherche {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 5px 10px;
+  height: 40px;
+  border: 1px solid var(--line);
+}
+.reccherche input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: white;
+  margin-left: 10px;
+}
+header button {
+  background: linear-gradient(180deg, rgba(59,130,246,.18), rgba(59,130,246,.06));
+  border: 1px solid rgba(99,102,241,.35);
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 10px;
+  color: white;
+}
+
+/* 📦 Cards */
+.cardc {
+  background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+  border: 1px solid var(--line);
+  padding: 0 20px 20px 20px;
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+  width: 30%;
+}
+.cardc p {
+  font-size: 13px;
+  color: var(--muted);
+}
+.cardc b {
+  font-size: 25px;
+}
+.cardc .span {
+  margin-top: 7px;
+  color: var(--green);
+  font-size: 13px;
+}
+.card {
+  margin-top: 20px;
+  margin-left: 20px;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+/* 📊 Progress générique */
+.progress {
+  margin-top: 7px;
+  height: 8px;
+  background: #0d1a34;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+/* ✅ Barre verte pour Revenu */
+#prg-revenu {
+  width: 0px;
+  height: 100%;
+  background-color: var(--green);
+  transition: width 0.4s ease-in-out;
+}
+
+/* ❌ Barre rouge pour Dépense */
+#prg-depense {
+  width: 0px;
+  height: 100%;
+  background-color: var(--red);
+  transition: width 0.4s ease-in-out;
+}
+
+/* 💰 Barre bleue pour Total */
+#prg-total {
+  width: 0px;
+  height: 100%;
+  background-color: var(--primary-2);
+  transition: width 0.4s ease-in-out;
+}
+
+/* 📑 Table */
+table {
+  width: 80%;
+  margin: 20px auto;
+  border-collapse: collapse;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+th, td {
+  padding: 12px 15px;
+  text-align: left;
+  color: var(--text);
+  border-bottom: 1px solid var(--line);
+}
+th {
+  background-color: var(--panel);
+  font-weight: 600;
+  color: white;
+}
+tr:hover td {
+  background-color: rgba(255,255,255,0.05);
+}
+td button {
+  background: linear-gradient(180deg, rgba(246,59,59,0.18), rgba(246,59,59,0.06));
+  border: 1px solid rgba(241,99,99,0.35);
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 10px;
+  color: white;
+}
+td button:hover {
+  background: #dc2626;
+}
+
+/* ➕ Bouton flottant */
+.floating-btn {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  font-size: 28px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(180deg, rgba(59,130,246,.18), rgba(59,130,246,.06));
+  border: 1px solid rgba(99,102,241,.35);
+  color: white;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: 0.2s;
+}
+.floating-btn:hover {
+  background: var(--primary);
+}
+
+/* 📦 Modal */
+.box {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.432);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+.inbox {
+  width: 400PX;
+  padding: 20px;
+  border-radius: var(--radius);
+  border: 2px solid var(--sidebar);
+  box-shadow: var(--shadow);
+  background-color: var(--line);
+}
+.inbox .hr {
+  border-bottom: 1px solid var(--muted);
+  width: 100%;
+}
+.tinput p {
+  font-size: 13px;
+  color: var(--muted);
+}
+.tinput select, .tinput input {
+  padding: 5px 14px;
+  width: 100%;
+  height: 40px;
+  color: white;
+  background: var(--card);
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+.btnsp button {
+  background: linear-gradient(180deg, rgba(59,130,246,.18), rgba(59,130,246,.06));
+  border: 1px solid rgba(99,102,241,.35);
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 10px;
+  color: white;
+}
+
+
+/* 📱 Sur mobile/tablette : aside caché par défaut */
+@media (max-width: 991px) {
+  aside {
+    position: fixed;
+    top: 0;
+    left: -260px; /* caché en dehors de l’écran */
+    width: 250px;
+    height: 100vh;
+    background: var(--sidebar);
+    transition: left 0.3s ease;
+    z-index: 1200;
+  }
+
+  /* Quand aside est actif → il glisse */
+  aside.active {
+    left: 0;
+  }
+
+  /* L’app zone occupe toute la largeur */
+  .appzone {
+    margin-left: 0 !important;
+    width: 100%;
+  }
+
+  /* Bouton menu visible uniquement en mobile */
+  .menu-btn {
+    display: block;
+    background: transparent;
+    border: none;
+    font-size: 22px;
+    color: white;
+    cursor: pointer;
+  }
+}
+
+/* 💻 Sur PC : bouton menu caché */
+@media (min-width: 992px) {
+  .menu-btn {
+    display: none;
+  }
+}
+/* Overlay sombre (caché par défaut) */
+#overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 1100;
+  display: none;
+}
+
+/* Quand aside est actif → overlay visible */
+aside.active ~ #overlay {
+  display: block;
+}
+
+</style>
+<main class="app">
+<aside>
+  <div class="logo">
+    <img src="IMG/notecomptabilite_logo_2.png" alt="">
+    <b style="position: absolute;margin-top: 20PX;">
+      Comptabilité
+    </b>
+  </div>
+  <div class="list">
+    <p style="background:linear-gradient(180deg, rgba(59,130,246,.18), rgba(59,130,246,.06)); border:1PX SOLID rgba(99,102,241,.35);">
+      <i class="fa-solid fa-table"></i>
+      Comptabilité
+    </p>
+    <p><i class="fa-solid fa-save"></i> Recent</p>
+    <p><i class="fa-solid fa-calculator"></i> Calculatrice</p>
+    <p><i class="fa-solid fa-users"></i> Gestion des agents</p>
+    <p><i class="fa-solid fa-sun"></i> Theme</p>
+    <p><i class="fa-solid fa-user-circle"></i> Utilisateurs</p>
+  </div>
+  <div class="btnaside">
+    <button><i class="fa-solid fa-refresh"></i> Nouveau</button>
+    <button><i class="fa-solid fa-download"></i> Enregistré</button>
+  </div>
+</aside>
+<div id="overlay" onclick="closeAside()"></div>
+
+<div class="appzone">
+  <header>
+      <button class="menu-btn" onclick="toggleAside()">
+    <i class="fa-solid fa-bars"></i>
+  </button>
+     <div class="reccherche">
+      <i class="fa-solid fa-search"></i>
+      <input type="text" placeholder="Recherche sur Comptabilité...." id="cherche" onkeyup="search()">
+     </div>
+  </header>
+
+  <div class="sec">
+
+    <!-- ✅ Cartes avec progress bars corrigées -->
+    <div class="card">
+
+      <!-- Carte Revenu -->
+      <div class="cardc">
+        <p>Revenu</p>
+        <b id="tak1">0FC</b><br>
+        <div class="span">Votre entreprise progresse 👍</div>
+        <div class="progress">
+          <div id="prg-revenu"></div>
+        </div>
+      </div>
+
+      <!-- Carte Dépense -->
+      <div class="cardc">
+        <p>Dépense</p>
+        <b id="tak2">0FC</b><br>
+        <div class="span">Trop de dépenses 🧨</div>
+        <div class="progress">
+          <div id="prg-depense"></div>
+        </div>
+      </div>
+
+      <!-- Carte Total -->
+      <div class="cardc">
+        <p>Total</p>
+        <b id="tak">0FC</b><br>
+        <div class="span">Une grande somme 🤑</div>
+        <div class="progress">
+          <div id="prg-total"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <br><br>
+
+    <!-- ✅ Tableau -->
+    <div class="ZoneAjoute">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 100PX;">Montant</th>
+            <th>Description</th>
+            <th>Type</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="zone">
+          <!-- Lignes ajoutées en JS -->
+        </tbody>
+      </table>
+      <div id="carreEnregistre" class="carre"></div>
+    </div>
+
+  </div>
+</div>
+</main>
+
+<!-- ✅ Modal -->
+<div class="box" id="box">
+  <div class="inbox">
+    <b>Ajouter</b><br><br>
+    <div class="hr"></div>
+    <div class="tinput">
+      <p>Type</p>
+      <select id="type">
+        <option value="revenu">Revenu</option>
+        <option value="depense">Dépense</option>
+      </select>
+    </div>
+    <div class="tinput">
+      <p>Description</p>
+      <input type="text" id="description" placeholder="saisie">
+    </div>
+    <div class="tinput">
+      <p>Montant</p>
+      <input type="number" id="prix" placeholder="200fc">
+    </div>
+    <div class="btnsp"><br>
+      <button onclick="Ajoutes()">Ajouter</button>
+      <button style="background:linear-gradient(180deg, rgba(246, 59, 59, 0.18), rgba(246, 59, 59, 0.06)); border:1PX SOLID rgba(241, 99, 99, 0.35);
+      cursor: pointer; padding: 10PX; border-radius: 10PX; color: white;" onclick="annuler()">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Bouton flottant -->
+<button class="floating-btn" onclick="ajoute()">
+  <i class="fa-solid fa-plus"></i>
+</button>
+
+<script>
+    let stock = JSON.parse(localStorage.getItem("stock")) || [];
+
+// Ouvrir la boîte
+function ajoute() {
+    document.getElementById('box').style.display = 'flex';
+}
+
+// Fermer la boîte
+function annuler() {
+    document.getElementById('box').style.display = 'none';
+}
+
+// Gestion des touches + et -
+document.addEventListener("keydown", function(e){
+    if(e.key === "+") ajoute();
+    if(e.key === "-") annuler();
+});
+
+// Ajouter une entrée
+function Ajoutes() {
+    let inputprix = parseFloat(document.getElementById('prix').value);
+    let inputdescription = document.getElementById('description').value;
+    let inputtype = document.getElementById('type').value.toLowerCase(); // revenu ou depense
+
+    if (inputdescription === '' || isNaN(inputprix)) return;
+
+    let tab = { 
+        id: Date.now(),   // ✅ identifiant unique
+        prix: inputprix, 
+        description: inputdescription, 
+        type: inputtype 
+    };
+
+    stock.push(tab);
+    localStorage.setItem("stock", JSON.stringify(stock));
+
+    ajouterLigneTableau(tab);
+    calculerTotaux();
+
+    document.getElementById('prix').value = '';
+    document.getElementById('description').value = '';
+    annuler();
+}
+
+// Ajouter une ligne dans le tableau
+function ajouterLigneTableau(tab) {
+    let Tr = document.createElement('tr');
+    Tr.setAttribute("data-id", tab.id); // ✅ stocker l'id dans la ligne
+    Tr.innerHTML = `
+        <td>${tab.prix} FC</td>
+        <td>${tab.description}</td>
+        <td style="color: ${tab.type === "revenu" ? "#22c55e" : "#ef4444"};">
+            ${tab.type}
+        </td>
+        <td><button onclick="Supprimer(${tab.id})">Supprimer</button></td>
+    `;
+    document.getElementById("zone").appendChild(Tr);
+}
+
+// Calcul des totaux et mise à jour des progress
+function calculerTotaux() {
+    let totalRevenu = 0;
+    let totalDepense = 0;
+
+    stock.forEach(item => {
+        if (item.type === "revenu") totalRevenu += item.prix;
+        else if (item.type === "depense") totalDepense += item.prix;
+    });
+
+    let solde = totalRevenu - totalDepense;
+
+    // Mise à jour des textes
+    document.getElementById('tak1').textContent = totalRevenu + ' FC';
+    document.getElementById('tak2').textContent = totalDepense + ' FC';
+    document.getElementById('tak').textContent = solde + ' FC';
+
+    // Mise à jour des progress bar (max largeur = 300px)
+    document.getElementById('prg-revenu').style.width = Math.min(totalRevenu, 300) + "px";
+    document.getElementById('prg-depense').style.width = Math.min(totalDepense, 300) + "px";
+    document.getElementById('prg-total').style.width = Math.min(Math.max(solde, 0), 300) + "px";
+}
+
+// Supprimer une ligne par ID
+function Supprimer(id) {
+    stock = stock.filter(item => item.id !== id);
+    localStorage.setItem("stock", JSON.stringify(stock));
+
+    document.querySelector(`tr[data-id='${id}']`).remove();
+    calculerTotaux();
+}
+
+// Initialisation au chargement
+stock.forEach(tab => ajouterLigneTableau(tab));
+calculerTotaux();
+
+function search() {
+  let cherche = document.getElementById('cherche').value.toLowerCase();
+  let conts = document.getElementById('#zone td')
+
+  conts.forEach(cont => {
+    let text = cont.textContent.toLowerCase();
+    cont.style.display = text.includes(cherche) ? "" : "none";
+
+  })
+}
+
+
+
+function toggleAside() {
+  document.querySelector("aside").classList.toggle("active");
+}
+function closeAside() {
+  document.querySelector("aside").classList.remove("active");
+}
+
+
+
+
+
+</script>
+</body>
+</html>
